@@ -3,7 +3,7 @@
 <img src="assets/banner.svg" alt="Academic Humanizer: personalized editing for AI-assisted academic drafts, keeping your voice and every claim, number, and citation intact" width="860">
 
 [![license](https://img.shields.io/badge/license-MIT-2f8f57?style=flat-square)](LICENSE)
-&nbsp;![version](https://img.shields.io/badge/version-0.3.2-2f8f57?style=flat-square)
+&nbsp;![version](https://img.shields.io/badge/version-0.4.0-2f8f57?style=flat-square)
 &nbsp;![skill](https://img.shields.io/badge/skill-papers_and_grant_proposals-1c1a15?style=flat-square)
 &nbsp;![built by](https://img.shields.io/badge/built_by-NSF,_CAREER,_NIH_R01-555?style=flat-square)
 
@@ -58,7 +58,10 @@ example, an NIH Specific Aims page, and a funded NSF CAREER summary.
 
 ## What it does
 
-- **Sharpens clarity and voice:** trims generic AI phrasing ("paves the way", "extensive experiments", "to the best of our knowledge", "In recent years...", delve/underscore/tapestry, rule-of-three, very long sentences, em-dashes) and brings the draft closer to the author's own style.
+- **Sharpens clarity and voice:** checks current model habits, including pretentious diction,
+  nominalization, avoidable scientific jargon, flat punctuation, repeated `and`, monotonously long
+  sentences, and canned rhetorical patterns. It treats old tells such as `delve` and `tapestry` as
+  context-dependent clues rather than a permanent blacklist.
 - **Keeps claims tied to evidence:** no verb stronger than the data (`prove` → `show empirically`), and
   vague magnitudes become attributed ranges.
 - **Leaves real scholarship alone:** evidence-tied hedging, passive voice where it fits, `we`,
@@ -91,11 +94,18 @@ personalized, not a one-size-fits-all filter.
 
 ## How it works
 
-Six layers: general AI-tell catalog → academic-specific tells → preserve scholarly conventions →
+Six layers: an evolving AI-tell catalog → academic-specific tells → preserve scholarly conventions →
 claim↔evidence matching → voice/venue calibration → funding-proposal mode (NSF/NIH structure,
-first-page primacy, claim↔feasibility). The audit→rewrite loop is defined in [`SKILL.md`](SKILL.md).
+first-page primacy, claim↔feasibility). The audit→rewrite→first-reader loop is defined in
+[`SKILL.md`](SKILL.md). Pattern frequency matters more than any single word or punctuation mark.
 
 ## References
+
+The v0.4 language-and-rhythm audit incorporates findings from the latest model-comparison excerpt
+provided from *The Economist*: newer models have shifted from conspicuous words such as `delve` toward
+pretentious polysyllables, rare words, nominalizations, and unnecessary scientific jargon. Their prose
+also tends toward long sentences, repeated coordination, limited punctuation variety, and canned
+rhetorical structures. The comparison specifically does **not** support banning em-dashes.
 
 Layer 6 distills the *stable* structure of NSF and NIH proposals. For current, binding requirements
 (page limits, formatting, deadlines), consult the source:
