@@ -17,6 +17,27 @@ a range and the comparator; kept the precise factual claims.
 
 ---
 
+## Current-model pattern: pretentious diction, nominalization, and flat rhythm
+
+**Before (noun-heavy, pseudo-technical, and joined mainly by `and`):**
+> The implementation of the intervention methodology enabled the expansion of participant engagement and
+> facilitated an increase in attendance from 61% to 74% and the interview methodology enabled the
+> identification of two significant parameters, namely shorter sessions and reminder messages, and the
+> results highlight the interdependence of quantitative and interview dimensions of engagement.
+
+**After (actions named, technical terms justified, sentence rhythm restored):**
+> We implemented the intervention and measured participation at each session. Attendance increased from
+> 61% to 74%. Interviews linked this change to two conditions: shorter sessions and reminder messages.
+> The quantitative and interview results therefore describe related, but distinct, aspects of engagement.
+
+What changed: replaced nominalizations with actors and actions; removed *methodology*, *parameters*,
+*increasingly complex consequences*, and *interdependence* because they did not name defined constructs;
+split a chain of `and` clauses; used a colon and a short sentence to vary rhythm. The numerical result and
+the distinction between quantitative and interview evidence were preserved. If *engagement* or
+*interdependence* were defined constructs in the study, the editor would keep them.
+
+---
+
 ## Funding-proposal mode: an NIH Specific Aims opening (Layer 6)
 
 Proposals are scored from the first page, and the register differs from a paper: vision and

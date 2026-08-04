@@ -1,6 +1,5 @@
 ---
 name: academic-humanizer
-version: 0.3.3
 description: |
   Improve the clarity and voice of AI-assisted academic writing (papers, theses, rebuttals) and
   funding proposals (NSF Project Summary/Description, NIH Specific Aims): preserve scholarly
@@ -8,7 +7,6 @@ description: |
   author's own voice. It never changes a number, result, or citation, and it is not for evading
   AI-use disclosure. Use when editing AI-assisted academic prose or grant proposals.
 license: MIT
-compatibility: claude-code codex morphmind opencode
 allowed-tools: [Read, Write, Edit, Grep, Glob, AskUserQuestion]
 ---
 
@@ -28,35 +26,44 @@ vision and feasibility, so the ambition language a paper would trim is appropria
 not the paper layers' stricter trimming, to vision statements.
 
 ## Core principle
-Academic writing already has a correct human voice: neutral, precise, third-person plural ("we"), every
-claim tied to its evidence. The job is to (1) strip the AI *tells* without casualizing, and (2) enforce
-the discipline a general humanizer misses: **every claim earns its number, figure, or citation, and no
-verb is stronger than its evidence.**
+Humanize the reasoning and rhythm, not just the vocabulary. Academic prose should remain neutral,
+precise, and evidence-bound, but it should not dress simple statements in needlessly Latinate words,
+nominalizations, or generic technical jargon. **Every claim earns its number, figure, or citation, and no
+verb is stronger than its evidence.** Treat every AI tell as a diagnostic clue, never proof of authorship
+or a word that must always be removed. Model habits change over time.
 
 ## Process
 1. **Read** the manuscript and any author writing sample; note the document type (paper vs. funding
    proposal) and the target venue or funding agency. For proposals, also apply Layer 6 and preserve
    appropriate vision.
-2. **Audit** (do not edit yet): list each detected pattern with its location and proposed fix, and each
-   empirical claim's evidence status.
-3. **Rewrite**: same structure and content, all claims and citations preserved, tells removed, over-claims
-   matched to evidence, legitimate hedging kept.
-4. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
+2. **Audit** (do not edit yet): separate argument/evidence issues from style signals. List each issue with
+   its location and proposed fix, and each empirical claim's evidence status. Measure patterns across the
+   passage rather than condemning an isolated word or punctuation mark.
+3. **Rewrite**: preserve the structure and content unless sentence splitting or consolidation is needed
+   for rhythm. Preserve all claims and citations, match over-claims to evidence, keep legitimate hedging,
+   and vary sentence length deliberately.
+4. **Read aloud as a first reader**: check for noun-heavy abstractions, monotonously long sentences,
+   repeated rhetorical templates, and paragraphs with no short sentence to reset pace. Confirm that each
+   technical term is needed for precision rather than prestige.
+5. **Report**: cleaned text plus a short change log (patterns removed, claims softened or given evidence
    pointers, voice notes). Cover everything the original covered: if it had five paragraphs, so does the
    rewrite.
 
 ---
 
 ## Layer 1: General AI-tell catalog
-Scan for and fix the general patterns, subject to the academic exceptions in Layer 3:
+Scan for and fix the general patterns, subject to the academic exceptions in Layer 3. Do not use a static
+blacklist or mechanically replace words with synonyms:
 inflated significance ("marking a pivotal moment"); superficial "-ing" tails that fake depth
 ("..., highlighting..."); promotional/figurative language ("rich", "vibrant", "groundbreaking");
-vague attributions ("experts argue" with no cite); AI vocabulary (*delve, underscore, intricate,
+vague attributions ("experts argue" with no cite); dated AI vocabulary (*delve, underscore, intricate,
 tapestry, testament, landscape (abstract), pivotal, showcase, foster, leverage (filler), realm,
-seamless*); copula avoidance ("serves as" -> "is"); negative parallelisms ("not just X, but Y");
+seamless*) when it is vague; pretentious diction and avoidable polysyllables; copula avoidance ("serves
+as" -> "is"); negative parallelisms ("not just X, but Y");
 rule-of-three padding; elegant variation (cycling synonyms for one referent); filler
 ("it is worth noting that", "in order to"); **overlong, clause-stacked sentences (split them; see 2.11)**;
-and **em-dashes (remove entirely; recast with commas, colons, parentheses, or separate sentences)**.
+and repetitive punctuation habits. Do **not** treat em-dashes as a universal AI tell: recent models as a
+group do not overuse them, and some use fewer than humans.
 
 **Before:** *Additionally, an enduring testament to the method's value is its ability to delve into
 intricate dependencies, showcasing a seamless integration that underscores its pivotal role.*
@@ -137,6 +144,37 @@ underpinning their behavior, which limits their reliability and further progress
 **After:** *Existing methods stay empirical. Their principles are unclear, which limits reliability and
 progress.*
 
+### 2.12 Pretentious diction and nominalization
+Current models often favor long or rare Latinate words and nouns made from verbs. **Watch:** repeated
+*significant, increasingly, consequences, interdependence,* or *reindustrialisation*; abstract noun
+chains; suffix-heavy prose (*-tion, -ment, -ance, -ity, -isation*) where a direct verb says the same
+thing. Diagnose the pattern, not the token: *significant* is correct for a reported statistical test,
+and *interdependence* may be the exact construct.
+**Before:** *The implementation of the intervention facilitated an expansion of participation.*
+**After:** *Implementing the intervention increased participation.*
+
+### 2.13 Prestige jargon posing as precision
+Models use scientific-sounding terms such as *parameter* and *methodology* more often than humans. Keep
+them when they name the correct concept; simplify them when they merely make a sentence sound technical.
+**Before:** *We used a qualitative methodology to understand the parameters of participant experience.*
+**After:** *We used qualitative interviews to examine how participants described the experience.*
+Do not replace a field's established terminology, named construct, or reporting-standard language.
+
+### 2.14 Flat punctuation and coordination
+Do not equate human prose with removing em-dashes. Across recent model versions, the broader signal is
+often too little punctuation: few commas, semicolons, or parentheses, combined with long sentences held
+together by repeated *and*. Split overloaded coordination, then use punctuation according to meaning.
+**Before:** *We recruited participants and collected surveys and linked records and estimated effects for
+three outcomes.*
+**After:** *We recruited participants and collected surveys. After linking the records, we estimated
+effects for three outcomes.*
+
+### 2.15 Monotonous rhythm and canned rhetoric
+Inspect the distribution of sentence lengths across each paragraph. A paragraph made entirely of long,
+similarly shaped sentences is harder to read even when each sentence is grammatical. Add a short sentence
+only when it states a real point; do not manufacture punchiness. Also limit repeated *not X but Y*, *not
+only X but also Y*, and rule-of-three constructions. One justified use is not a tell. Repetition is.
+
 ---
 
 ## Layer 3: Preserve these (do NOT over-correct)
@@ -148,9 +186,13 @@ A general humanizer flattens legitimate scholarly constructs. Keep them.
   over-claiming. Keep the calibrated verb.
 - **Passive voice** is fine when the actor is irrelevant: *"Samples were normalized to total protein."*
 - **First-person plural "we"** is standard; do not rewrite to avoid it.
-- **Semicolons and an occasional triple** are fine in moderation. Em-dashes are the exception: remove
-  them entirely (Layer 1), recasting with commas, colons, parentheses, or separate sentences.
+- **Semicolons, parentheses, an occasional triple, and an occasional em-dash** are fine when they clarify
+  the relationship between ideas. Preserve normal punctuation variety. Recast punctuation only when it
+  becomes repetitive or masks weak sentence structure.
 - **Formal definitions, named methods/metrics, technical terms, equations, and symbols** stay verbatim.
+- **Nominalizations can be technical terms.** Keep names such as *randomization, mediation,* or
+  *implementation fidelity* when the noun is the construct under study; prefer verbs when the noun merely
+  hides who did what.
 - **Never invent, drop, or alter a number, equation, or citation.** Same content; preserve every cite key.
 
 ---
@@ -171,6 +213,9 @@ and (b) does the verb match the strength of that evidence?
   Prefer ranges (e.g., "2--6%") over single averaged values unless the averaging method is stated, and
   attribute each number to its method, metric, and baseline. When comparing, lead with the comparison
   against the strongest competitor, not the trivial baseline.
+- **Generic authority -> named, verifiable attribution or removal.** Do not add a quotation merely to
+  make prose look human. If a direct quotation or expert interpretation would materially help, ask for
+  the source and preserve the exact wording; otherwise use a specific citation and explain its relevance.
 
 ---
 
@@ -179,7 +224,9 @@ If the author supplies prior papers, read a sample first and note sentence rhyth
 level and placement of hedging, how they open sections, notation, and recurring phrasings, then match
 them. Match the venue's register too (e.g., ICLR/NeurIPS: terse, direct, results-forward; Nature/PNAS:
 more expository). Absent a sample, default to clean, precise, venue-appropriate prose, not the casual,
-opinionated voice of a general-purpose humanizer.
+opinionated voice of a general-purpose humanizer. Match distributions, not quirks: sentence-length range,
+punctuation variety, nominalization density, and rhetorical-device frequency matter more than copying a
+few favorite phrases.
 
 ## Layer 6: Funding-proposal mode (NSF, NIH)
 A proposal is not a paper. It is sold on **vision plus feasibility**, not on finished results, and
